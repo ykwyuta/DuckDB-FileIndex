@@ -1,6 +1,6 @@
 # DuckDB fileindex の作例
 
-必要な実行時資材は、対応するDuckDB 1.4.1と`fileindex.duckdb_extension`だけです。
+必要な実行時資材は、対応するDuckDB 1.4.2と`fileindex.duckdb_extension`だけです。
 Python、ODBC、Dockerは実行時には使いません。
 
 このディレクトリを作業フォルダーとしてDuckDBを開始します。

@@ -10,19 +10,20 @@ import sys
 import urllib.request
 import zipfile
 
+from metadata import DUCKDB_VERSION
+
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.4.1'
 ASSETS = {
-    'source.zip': ('https://codeload.github.com/duckdb/duckdb/zip/refs/tags/v1.4.1',
-                   'c299584bc826d4a148771325b904b7bd04082c8848076e08d0810c2135b79f08'),
-    'windows-cli.zip': ('https://github.com/duckdb/duckdb/releases/download/v1.4.1/duckdb_cli-windows-amd64.zip',
-                        '3fab5174658bf16189c80eaa047b3e7737847491c9e4433a985adf014618cbd9'),
-    'linux-cli.zip': ('https://github.com/duckdb/duckdb/releases/download/v1.4.1/duckdb_cli-linux-amd64.zip',
-                      '3e29952507ebd202e8d0e2678df4490689bfc9c86534e240b541791b969df0e1'),
-    'linux-static.zip': ('https://github.com/duckdb/duckdb/releases/download/v1.4.1/static-libs-linux-amd64.zip',
-                         '9bef95039fe6b37c4be82a098455c98b5e79e10b0fc34ed31bcf563da0475762'),
-    'amalgamation.zip': ('https://github.com/duckdb/duckdb/releases/download/v1.4.1/libduckdb-src.zip',
-                         '81da1c9943f7b16e8a41456549fba72473ace3c83887e813e5610eb446c19781'),
+    'source.zip': (f'https://codeload.github.com/duckdb/duckdb/zip/refs/tags/v{DUCKDB_VERSION}',
+                   'a9c0021b1d9d65b8f3edd33b2ecfb90820b54f8f6445c56effde0ba0f8533371'),
+    'windows-cli.zip': (f'https://github.com/duckdb/duckdb/releases/download/v{DUCKDB_VERSION}/duckdb_cli-windows-amd64.zip',
+                        '2a31d67cf54aec3494fb331147edddfee1cd7f3fadcb5b84056f9bc28cf76576'),
+    'linux-cli.zip': (f'https://github.com/duckdb/duckdb/releases/download/v{DUCKDB_VERSION}/duckdb_cli-linux-amd64.zip',
+                      'fae3ba93eedf20b08bca4b23aeac1ba94c446f1c10d029c193e2fc4b4e0bc1bc'),
+    'linux-static.zip': (f'https://github.com/duckdb/duckdb/releases/download/v{DUCKDB_VERSION}/static-libs-linux-amd64.zip',
+                         '9088fced25aac6ba71dddef8258c7643b86c18381af90de166917bf12a113569'),
+    'amalgamation.zip': (f'https://github.com/duckdb/duckdb/releases/download/v{DUCKDB_VERSION}/libduckdb-src.zip',
+                         'ee7e178341ea8199ad52eabdff07aa89969f9904868eaa94e71efb31eaef7f2d'),
 }
 
 
@@ -71,7 +72,7 @@ def main():
     parser.add_argument('--build', type=Path, default=ROOT / 'target/fileindex-build')
     parser.add_argument('--direct', action='store_true', help='Linux: use c++ directly without CMake')
     parser.add_argument('--test', action='store_true')
-    parser.add_argument('--duckdb-static', type=Path, help='Optional matching Windows DuckDB 1.4.1 static library')
+    parser.add_argument('--duckdb-static', type=Path, help='Optional matching Windows DuckDB 1.4.2 static library')
     args = parser.parse_args()
     if platform.machine().lower() not in ('amd64', 'x86_64') or sys.platform not in ('win32', 'linux'):
         raise RuntimeError('This pinned SDK build supports Windows/Linux x86-64')
@@ -97,9 +98,9 @@ def main():
     if host == 'linux':
         cli.chmod(cli.stat().st_mode | 0o111)
     version = subprocess.check_output([str(cli), '-csv', '-noheader', '-c', 'SELECT version();'], text=True).strip()
-    if version != 'v' + VERSION:
+    if version != 'v' + DUCKDB_VERSION:
         raise RuntimeError(f'Unexpected DuckDB version {version}')
-    source = sdk / ('duckdb-' + VERSION)
+    source = sdk / ('duckdb-' + DUCKDB_VERSION)
     if args.direct:
         if host != 'linux':
             raise RuntimeError('--direct requires Linux')

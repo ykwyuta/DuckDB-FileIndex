@@ -1,6 +1,6 @@
 # DuckDB-FileIndex — DuckDB向けCSV・固定長ファイル永続索引拡張
 
-DuckDB **1.4.1 / Windows・Linux x86-64**用の独立したロード可能拡張です。
+DuckDB **1.4.2 / Windows・Linux x86-64**用の独立したロード可能拡張です。
 拡張バージョン0.2.0は、単一列に加えて最大32列の複合索引に対応します。
 元のCSVや固定長ファイルをDuckDBのテーブルへ全件コピーせず、別ファイルに保持する索引で検索します。
 実行時に必要なのはDuckDBと`fileindex.duckdb_extension`だけです。
@@ -9,7 +9,7 @@ Python/CMake/C++はビルドと検証にだけ使います。
 
 ## 使い方
 
-配布ファイルは開発用の未署名拡張です。公式DuckDB 1.4.1のCLIを次のように起動します。
+配布ファイルは開発用の未署名拡張です。公式DuckDB 1.4.2のCLIを次のように起動します。
 
 ```sh
 duckdb -unsigned
@@ -165,7 +165,7 @@ DuckDBの`enable_external_access=false`では作成・読み取りを拒否し�
 ## ビルド・検証
 
 ビルド環境はPython 3.10以降、CMake 3.20以降、WindowsはVisual Studio 2022のC++ツール、LinuxはC++17コンパイラです。
-初回に公式DuckDB 1.4.1のソースとCLI、Windowsではamalgamation、Linuxでは静的ライブラリを取得し、固定したSHA256と照合します。
+初回に公式DuckDB 1.4.2のソースとCLI、Windowsではamalgamation、Linuxでは静的ライブラリを取得し、固定したSHA256と照合します。
 両OSともDuckDBの必要部分を拡張へ静的リンクします。CLI使用時に別途duckdb.dll/libduckdb.soを配置する必要はありません。
 取得物・ビルド結果・一時ファイルは既定ではリポジトリの`target/`以下です。
 
@@ -187,6 +187,6 @@ CIは`.github/workflows/fileindex.yml`で独立させ、両OSの実CLI試験と�
 DuckDBのヘッダー/APIを利用します。DuckDBはMITライセンスで、ビルド・配布時にそのライセンスを含めます。
 ソースコードはsrc/、検証はtests/、ビルド・配布ツールはtools/、設計書はdocs/design.mdにあります。
 
-- [DuckDB 1.4.1 TableFunction API](https://github.com/duckdb/duckdb/blob/v1.4.1/src/include/duckdb/function/table_function.hpp)
-- [DuckDB 1.4.1 拡張メタデータ](https://github.com/duckdb/duckdb/blob/v1.4.1/scripts/append_metadata.cmake)
+- [DuckDB 1.4.2 TableFunction API](https://github.com/duckdb/duckdb/blob/v1.4.2/src/include/duckdb/function/table_function.hpp)
+- [DuckDB 1.4.2 拡張メタデータ](https://github.com/duckdb/duckdb/blob/v1.4.2/scripts/append_metadata.cmake)
 - [DuckDB C++拡張テンプレート](https://github.com/duckdb/extension-template)
