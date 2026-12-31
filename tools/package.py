@@ -7,6 +7,8 @@ import subprocess
 import sys
 import tempfile
 
+from metadata import DUCKDB_VERSION
+
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT
 
@@ -24,8 +26,8 @@ def main():
     for name in ['README.md', 'VALIDATION.md', 'FORMAT.md']:
         shutil.copy2(ROOT / name, args.output)
     shutil.copy2(ROOT / 'LICENSE', args.output)
-    shutil.copy2(args.sdk / 'duckdb-1.4.1/LICENSE', args.output / 'LICENSE-DUCKDB.txt')
-    source = args.sdk / 'duckdb-1.4.1'
+    source = args.sdk / f"duckdb-{DUCKDB_VERSION}"
+    shutil.copy2(source / "LICENSE", args.output / "LICENSE-DUCKDB.txt")
     for directory, _, names in os.walk(source):
         for name in names:
             if name.lower().startswith(('license', 'copying', 'notice', 'copyright')):

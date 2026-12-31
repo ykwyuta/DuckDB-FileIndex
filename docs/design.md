@@ -45,7 +45,7 @@ EXPLAIN ANALYZEに選択した方式と取得データレコード数を表示�
 
 ## ビルド・互換性・CI
 
-現在はDuckDB v1.4.1に固定し、公式SDK・CLIと同じC++ APIで構築する。
+現在はDuckDB v1.4.2に固定し、公式SDK・CLIと同じC++ APIで構築する。
 SDKの取得物にはSHA256を固定する。更新時はバージョン・メタデータ・両OSの試験をまとめて更新する。
 Windows x64/MSVC 2022とLinux x64/C++17を独立CIで検証する。
 両OSともDuckDBを静的リンクし、拡張のAPIを通じてホストへ登録する。DuckDB CLIと拡張ファイルだけを
@@ -74,6 +74,6 @@ DECIMAL/日付キー、EBCDIC/COMP-3、差分索引更新、OR/INの複数範囲
 
 ## 根拠
 
-- [公式TableFunction API / v1.4.1](https://github.com/duckdb/duckdb/blob/v1.4.1/src/include/duckdb/function/table_function.hpp)
-- [公式拡張メタデータ](https://github.com/duckdb/duckdb/blob/v1.4.1/scripts/append_metadata.cmake)
+- [公式TableFunction API / v1.4.2](https://github.com/duckdb/duckdb/blob/v1.4.2/src/include/duckdb/function/table_function.hpp)
+- [公式拡張メタデータ](https://github.com/duckdb/duckdb/blob/v1.4.2/scripts/append_metadata.cmake)
 - [公式拡張テンプレート](https://github.com/duckdb/extension-template)

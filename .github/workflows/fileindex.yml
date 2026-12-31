@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   extension:
     name: fileindex (${{ matrix.os }})
@@ -16,14 +19,16 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: target/fileindex-sdk
-          key: fileindex-sdk-v1.4.1-${{ runner.os }}-v2
+          key: fileindex-sdk-v1.4.2-${{ runner.os }}-v2
       - name: Build and standalone CLI integration tests
         run: python tools/build.py --test
       - name: Performance and source record fetch verification
@@ -40,7 +45,7 @@ jobs:
           python tests/benchmark.py --duckdb "$CLI" --extension "$EXT" --rows 100000 --composite --work target/fileindex-composite-benchmark
       - name: Package extension and offline documentation
         run: python tools/package.py --test
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: fileindex-duckdb-1.4.1-${{ runner.os }}-x64
+          name: fileindex-duckdb-1.4.2-${{ runner.os }}-x64
           path: target/fileindex-dist/
